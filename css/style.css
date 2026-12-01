@@ -5,27 +5,107 @@
 }
 
 body {
-    font-family: Arial, sans-serif;
-    background-color: #f0f4f8;
+    width: 100%;
+    min-height: 100vh;
+    font-family: Tahoma, Arial, sans-serif;
+    direction: rtl;
+    overflow: hidden;
+    position: relative;
+
+    background: linear-gradient(
+        to bottom,
+        #1685b4,
+        #1d9fca 55%,
+        #32c5e0
+    );
+}
+
+body::before {
+    content: "";
+    position: absolute;
+    top: -105px;
+    left: -5%;
+    width: 110%;
+    height: 190px;
+    background: rgba(15, 82, 177, 0.4);
+    border-radius: 0 0 50% 50%;
+}
+
+body::after {
+    content: "";
+    position: absolute;
+    bottom: -150px;
+    left: -5%;
+    width: 110%;
+    height: 260px;
+    background: rgba(75, 220, 240, 0.2);
+    border-radius: 50% 50% 0 0;
+}
+
+.weather-card {
+    position: absolute;
+    top: 45%;
+    right: 14%;
+    width: 260px;
+    text-align: center;
+    color: white;
+    transform: translateY(-50%);
+    z-index: 1;
+}
+
+.weather-card h2 {
+    display: none;
+}
+
+.temperature {
+    font-size: 48px;
+    font-weight: bold;
+    margin-top: 0;
+    margin-bottom: 12px;
+    direction: ltr;
+}
+
+.temperature::before {
+    content: "🌦️";
+    display: block;
+    font-size: 100px;
+    margin-bottom: 5px;
+}
+
+.temperature::after {
+    content: "°";
+}
+
+.description {
+    font-size: 20px;
+    margin-bottom: 15px;
+}
+
+.weather-info {
     display: flex;
     justify-content: center;
     align-items: center;
-    min-height: 100vh;
+    gap: 25px;
+    font-size: 16px;
+    direction: ltr;
 }
 
-main {
-    background-color: white;
-    padding: 40px;
-    border-radius: 12px;
-    text-align: center;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
-}
+@media (max-width: 768px) {
+    .weather-card {
+        right: 50%;
+        transform: translate(50%, -50%);
+        width: 90%;
+    }
 
-h1 {
-    margin-bottom: 15px;
-    color: #2563eb;
-}
+    .temperature {
+        font-size: 40px;
+    }
 
-p {
-    color: #555;
+    .temperature::before {
+        font-size: 75px;
+    }
+
+    .description {
+        font-size: 18px;
+    }
 }
