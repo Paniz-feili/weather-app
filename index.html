@@ -1,17 +1,28 @@
-
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Weather App </title>
+    <title>Weather App</title>
     <link rel="stylesheet" href="css/style.css">
-    <script src="js/app.js" defer></script>
 </head>
+
 <body>
-    <main>
-        <h1 id="title">اپلیکیشن آب‌وهوا</h1>
-        <p id="message">در حال آماده‌سازی...</p>
-    </main>
+
+    <div class="weather-card">
+        <h2>Today's Weather</h2>
+
+        <h1 class="temperature"></h1>
+        <p class="description"></p>
+
+        <div class="weather-info">
+            <p>Min: <span class="min"></span></p>
+            <p>Max: <span class="max"></span></p>
+        </div>
+    </div>
+
+    <script src="js/app.js"></script>
 </body>
+
 </html>
