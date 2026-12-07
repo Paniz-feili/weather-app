@@ -1,0 +1,244 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    width: 100%;
+    min-height: 100vh;
+    font-family: Tahoma, Arial, sans-serif;
+    direction: rtl;
+    overflow-x: hidden;
+    position: relative;
+
+    background: linear-gradient(
+        to bottom,
+        #1685b4,
+        #1d9fca 55%,
+        #32c5e0
+    );
+}
+
+/* موج‌های پایین صفحه */
+body::before {
+    content: "";
+    position: absolute;
+    bottom: -90px;
+    left: -5%;
+    width: 110%;
+    height: 190px;
+    background: rgba(15, 82, 177, 0.4);
+    border-radius: 50% 50% 0 0;
+    z-index: 0;
+    pointer-events: none;
+}
+
+body::after {
+    content: "";
+    position: absolute;
+    bottom: -150px;
+    left: -5%;
+    width: 110%;
+    height: 260px;
+    background: rgba(75, 220, 240, 0.2);
+    border-radius: 50% 50% 0 0;
+    z-index: 0;
+    pointer-events: none;
+}
+
+/* کارت آب‌وهوا */
+.weather-card {
+    position: absolute;
+    top: 45%;
+    right: 14%;
+    width: 260px;
+    text-align: center;
+    color: white;
+    transform: translateY(-50%);
+    z-index: 1;
+}
+
+.weather-card h1 {
+    font-size: 24px;
+    margin-bottom: 20px;
+}
+
+.weather-icon {
+    width: 100px;
+    height: 100px;
+    object-fit: contain;
+    margin-bottom: 5px;
+}
+
+.temperature {
+    font-size: 48px;
+    font-weight: bold;
+    margin-bottom: 12px;
+    direction: ltr;
+}
+
+.temperature::after {
+    content: "°";
+}
+
+.description {
+    font-size: 20px;
+    margin-bottom: 15px;
+}
+
+.weather-info {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 25px;
+    font-size: 16px;
+    direction: rtl;
+}
+
+/* دکمه انتخاب شهر */
+.city-button {
+    position: absolute;
+    top: 30px;
+    right: 14%;
+    padding: 10px 20px;
+    background-color: white;
+    color: #1685b4;
+    border: none;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 15px;
+    cursor: pointer;
+    z-index: 3;
+}
+
+.city-button:hover {
+    background-color: #e0f3f8;
+}
+
+/* لیست شهرها */
+.city-list {
+    display: none;
+    position: absolute;
+    top: 75px;
+    right: 14%;
+    width: 150px;
+    background-color: white;
+    border-radius: 8px;
+    overflow: hidden;
+    z-index: 3;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+}
+
+.city-list p {
+    padding: 12px;
+    color: #1685b4;
+    cursor: pointer;
+    text-align: center;
+}
+
+.city-list p:hover {
+    background-color: #e0f3f8;
+}
+
+/* پیش‌بینی روزهای آینده */
+.forecast-container {
+    position: absolute;
+    top: 20%;
+    left: 10%;
+    width: 300px;
+    color: white;
+    z-index: 1;
+}
+
+.forecast-container div {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    padding: 8px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.forecast-container p {
+    font-size: 14px;
+}
+
+.forecast-container img {
+    width: 40px;
+    height: 40px;
+    object-fit: contain;
+}
+
+/* نمایش در موبایل */
+@media (max-width: 768px) {
+    body {
+        overflow-y: auto;
+        min-height: 100vh;
+    }
+
+    .weather-card {
+        position: relative;
+        top: auto;
+        right: auto;
+        transform: none;
+        width: 90%;
+        margin: 130px auto 30px;
+    }
+
+    .weather-card h1 {
+        font-size: 22px;
+    }
+
+    .weather-icon {
+        width: 75px;
+        height: 75px;
+    }
+
+    .temperature {
+        font-size: 40px;
+    }
+
+    .description {
+        font-size: 18px;
+    }
+
+    .city-button {
+        top: 25px;
+        right: 50%;
+        transform: translateX(50%);
+    }
+
+    .city-list {
+        top: 70px;
+        right: 50%;
+        transform: translateX(50%);
+    }
+
+    .forecast-container {
+        position: relative;
+        top: auto;
+        left: auto;
+        width: 90%;
+        margin: 30px auto;
+    }
+}
+.date {
+    position: absolute;
+    top: 30px;
+    left: 10%;
+    color: white;
+    font-size: 18px;
+    z-index: 2;
+}
+.forecast-title {
+    position: absolute;
+    top: 14%;
+    left: 10%;
+    width: 300px;
+    color: white;
+    font-size: 20px;
+    text-align: center;
+    z-index: 1;
+}

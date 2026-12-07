@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather App</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <p class="date"></p>
+
+    <div class="weather-card">
+        <h1>وضعیت آب‌وهوا</h1>
+
+        <img src="images/partly_cloudy.png" alt="آیکون وضعیت هوا" class="weather-icon">
+
+        <p class="temperature"></p>
+        <p class="description"></p>
+
+        <div class="weather-info">
+            <p>حداقل: <span class="min"></span></p>
+            <p>حداکثر: <span class="max"></span></p>
+        </div>
+    </div>
+
+    <button class="city-button">جست و جوی شهر ها</button>
+
+    <div class="city-list">
+        <p>تهران</p>
+        <p>شیراز</p>
+        <p>اصفهان</p>
+        <p>مشهد</p>
+        <p>تبریز</p>
+    </div>
+    <h2 class="forecast-title">پیش‌بینی روزهای آینده</h2>
+
+    <div class="forecast-container"></div>
+
+
+    <script src="js/app.js"></script>
+
+</body>
+
+</html>
