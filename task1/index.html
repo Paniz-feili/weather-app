@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather App</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <p class="date"></p>
+
+    <div class="overlay"></div>
+
+    <div class="city-selector">
+
+        <button class="city-button" type="button">
+            <span class="selected-city">تهران</span>
+
+            <svg class="location-icon" viewBox="0 0 24 24" fill="none">
+                <path d="M12 21s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12Z" stroke="currentColor" stroke-width="1.8" />
+                <circle cx="12" cy="9" r="2.5" stroke="currentColor" stroke-width="1.8" />
+            </svg>
+        </button>
+
+        <div class="city-list">
+
+            <input type="text" class="city-search" placeholder="جستجوی شهر..." autocomplete="off">
+
+            <div class="city-options"></div>
+
+            <p class="no-results">شهری پیدا نشد!</p>
+
+        </div>
+
+    </div>
+
+    <main class="main-content">
+
+        <section class="weather-card">
+
+            <h1>وضعیت آب‌وهوا</h1>
+
+            <img src="images/sunny.png" alt="وضعیت آب‌وهوا" class="weather-icon">
+
+            <p class="temperature"></p>
+
+            <p class="description"></p>
+
+            <div class="weather-info">
+
+                <p>حداکثر <span class="max"></span>°</p>
+
+                <p>حداقل <span class="min"></span>°</p>
+
+            </div>
+
+        </section>
+
+        <section class="forecast-section">
+
+            <h2 class="forecast-title">
+                <span>پیش‌بینی روزهای آینده</span>
+
+                <span class="calendar-icon">▦</span>
+            </h2>
+
+            <div class="forecast-container"></div>
+
+        </section>
+
+    </main>
+
+    <script src="js/app.js"></script>
+
+</body>
+
+</html>
