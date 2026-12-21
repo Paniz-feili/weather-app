@@ -36,21 +36,48 @@ let noResults = document.querySelector(".no-results");
 let overlay = document.querySelector(".overlay");
 let forecastContainer = document.querySelector(".forecast-container");
 
-let today = new Date();
+function setTheme(hour) {
+    document.body.classList.remove("day", "night");
 
-document.querySelector(".date").textContent =
-    today.toLocaleDateString("fa-IR", {
-        weekday: "long",
-        year: "numeric",
-        day: "numeric",
-        month: "long"
-    });
+    if (hour >= 6 && hour < 18) {
+        document.body.classList.add("day");
+    } else {
+        document.body.classList.add("night");
+    }
+}
+
+let currentHour = new Date().getHours();
+setTheme(currentHour);
+
+let formatter = new Intl.DateTimeFormat("fa-IR", {
+    calendar: "persian",
+    weekday: "long",
+    year: "numeric",
+    month: "long",
+    day: "numeric"
+});
+
+document.querySelector(".date").textContent = formatter.format(new Date());
+
+setInterval(function() {
+    let currentHour = new Date().getHours();
+    setTheme(currentHour);
+
+    document.querySelector(".date").textContent = formatter.format(new Date());
+}, 60000);
 
 function renderCurrent(weather) {
-    document.querySelector(".temperature").textContent = weather.temperature;
+    document.querySelector(".temperature").textContent =
+        Math.round(Number(weather.temperature)).toLocaleString("fa-IR");
+
     document.querySelector(".description").textContent = weather.description;
-    document.querySelector(".min").textContent = weather.min;
-    document.querySelector(".max").textContent = weather.max;
+
+    document.querySelector(".min").textContent =
+        Math.round(Number(weather.min)).toLocaleString("fa-IR");
+
+    document.querySelector(".max").textContent =
+        Math.round(Number(weather.max)).toLocaleString("fa-IR");
+
     document.querySelector(".weather-icon").src = weather.image;
 }
 
@@ -66,15 +93,17 @@ function renderForecast(forecast) {
 
         let image = document.createElement("img");
         image.src = day.image;
-        image.alt = "وضعیت آب و هوا";
+        image.alt = "وضعیت آب‌وهوا";
 
         let maxTemp = document.createElement("p");
         maxTemp.className = "max-temp";
-        maxTemp.textContent = `${day.max}° حداکثر`;
+        maxTemp.textContent =
+            `${Math.round(Number(day.max)).toLocaleString("fa-IR")}° حداکثر`;
 
         let minTemp = document.createElement("p");
         minTemp.className = "min-temp";
-        minTemp.textContent = `${day.min}° حداقل`;
+        minTemp.textContent =
+            `${Math.round(Number(day.min)).toLocaleString("fa-IR")}° حداقل`;
 
         row.appendChild(dayName);
         row.appendChild(image);
@@ -132,6 +161,7 @@ function selectCity(cityName) {
     }
 
     selectedCityName.textContent = selectedCity.name;
+    localStorage.setItem("city", selectedCity.name);
 
     closeCityList();
 
@@ -174,16 +204,30 @@ document.addEventListener("keydown", function(event) {
     }
 });
 
+let savedCity = localStorage.getItem("city");
+
 let defaultCity = cities.find(function(city) {
-    return city.name === "تهران";
+    return city.name === savedCity;
 });
 
+if (!defaultCity) {
+    defaultCity = cities.find(function(city) {
+        return city.name === "تهران";
+    });
+}
+
+selectedCityName.textContent = defaultCity.name;
+
 renderCityOptions(cities);
+
 function showLoading() {
-    document.querySelector(".description").textContent = "در حال دریافت اطلاعات...";
-    document.querySelector(".temperature").textContent = "--";
-    document.querySelector(".min").textContent = "--";
-    document.querySelector(".max").textContent = "--";
+    document.querySelector(".description").textContent =
+        "در حال دریافت اطلاعات...";
+
+    document.querySelector(".temperature").textContent = "—";
+    document.querySelector(".min").textContent = "—";
+    document.querySelector(".max").textContent = "—";
+
     forecastContainer.innerHTML = "";
 }
 
@@ -193,72 +237,62 @@ function getWeatherInfo(code) {
 
     if (code === 0) {
         description = "آفتابی";
-        image = "images/sunny.png";
+        image = "images/sunny.svg";
     }
 
     if (code === 1) {
         description = "عمدتاً صاف";
-        image = "images/sunny.png";
+        image = "images/sunny.svg";
     }
 
     if (code === 2) {
         description = "نیمه ابری";
-        image = "images/partly_cloudy.png";
+        image = "images/partly_cloudy.svg";
     }
 
     if (code === 3) {
         description = "ابری";
-        image = "images/cloudy.png";
+        image = "images/cloudy.svg";
     }
 
     if (code === 45 || code === 48) {
         description = "مه";
-        image = "images/cloudy.png";
+        image = "images/cloudy.svg";
     }
 
     if (code === 51 || code === 53 || code === 55) {
         description = "نم نم باران";
-        image = "images/rainy.png";
-    
+        image = "images/rainy.svg";
     }
-    if (code === 56 || code === 57) {
-    description = "باران یخ‌زده";
-    image = "images/rainy.png";
-}
 
-if (code === 66 || code === 67) {
-    description = "باران یخ‌زده";
-    image = "images/rainy.png";
-}
-
-if (code === 77) {
-    description = "دانه‌های برف";
-    image = "images/snowy.png";
-}
-
-if (code === 85 || code === 86) {
-    description = "رگبار برف";
-    image = "images/snowy.png";
-}
+    if (code === 56 || code === 57 || code === 66 || code === 67) {
+        description = "باران یخ‌زده";
+        image = "images/rainy.svg";
+    }
 
     if (code === 61 || code === 63 || code === 65) {
         description = "بارانی";
-        image = "images/rainy.png";
+        image = "images/rainy.svg";
     }
 
-    if (code === 71 || code === 73 || code === 75) {
+    if (code === 71 || code === 73 || code === 75 || code === 77) {
         description = "برفی";
-        image = "images/snowy.png";
+        image = "images/snowy.svg";
     }
 
     if (code === 80 || code === 81 || code === 82) {
         description = "رگبار باران";
-        image = "images/rainy.png";
+        image = "images/rainy.svg";
+    }
+
+    if (code === 85 || code === 86) {
+        description = "رگبار برف";
+        image = "images/snowy.svg";
     }
 
     if (code === 95 || code === 96 || code === 99) {
         description = "رعد و برق";
-        image = "images/thunderstorm.png";
+        image = "images/thunderstorm.svg";
     }
 
     return {
@@ -289,7 +323,11 @@ async function getWeather(city) {
             let dayWeather = getWeatherInfo(data.daily.weather_code[i]);
 
             let item = {
-                day: data.daily.time[i],
+                day: new Date(data.daily.time[i] + "T12:00:00").toLocaleDateString("fa-IR", {
+                    weekday: "long",
+                    day: "numeric",
+                    month: "long"
+                }),
                 min: data.daily.temperature_2m_min[i],
                 max: data.daily.temperature_2m_max[i],
                 image: dayWeather.image
@@ -310,7 +348,8 @@ async function getWeather(city) {
         renderForecast(forecast);
 
     } catch (error) {
-        document.querySelector(".description").textContent = "دریافت اطلاعات ناموفق بود!";
+        document.querySelector(".description").textContent =
+            "دریافت اطلاعات ناموفق بود!";
     }
 }
 
